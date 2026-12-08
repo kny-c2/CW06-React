@@ -1,38 +1,114 @@
+:root {
+  --page-bg: #f6f3ea;
+  --card-bg: #ffffff;
+  --text: #22301f;
+  --muted: #5a6656;
+  --accent: #2f6b34;        
+  --accent-hover: #24552a;
+  --border: #d9d3c3;
+  --radius: 12px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+}
+
+body {
+  font-size: 16px;
+  background: var(--page-bg);
+  color: var(--text);
+}
+
 .App {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.App h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 var(--space-md);
+}
+
+.counter,
+.filter-list {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  box-shadow: 0 2px 6px rgba(34, 48, 31, 0.08);
+}
+
+.counter {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.counter p {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 0 0 var(--space-sm);
+  color: var(--text);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.counter button {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.counter button:hover,
+.counter button:focus {
+  background: var(--accent-hover);
+  outline: 3px solid #9cc79f;
+  outline-offset: 2px;
 }
 
-.App-link {
-  color: #61dafb;
+.filter-list h1 {
+  font-size: 24px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+#produce-type {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: var(--space-sm);
+}
+
+.filter-list input[type="text"] {
+  width: 100%;
+  margin-top: var(--space-md);
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.filter-list input[type="text"]:focus {
+  border-color: var(--accent);
+  outline: 3px solid #9cc79f;
+  outline-offset: 1px;
+}
+
+.filter-list > ul {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0 0;
+}
+
+.filter-list > ul > li {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 17px;
+}
+
+.filter-list > ul > li:last-child {
+  border-bottom: none;
 }
